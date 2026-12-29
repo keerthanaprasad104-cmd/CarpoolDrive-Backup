@@ -1,0 +1,12 @@
+.page-my-bookings .section-title {
+  font-size: 2.35rem;
+}
+
+.page-my-bookings .card h5 {
+  font-size: 1.35rem;
+}
+
+.page-my-bookings .badge {
+  font-size: 0.9rem;
+  padding: 0.48rem 0.7rem;
+}

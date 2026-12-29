@@ -1,0 +1,21 @@
+.page-dashboard .section-title {
+  font-size: 2.35rem;
+}
+
+.page-dashboard .stat-card {
+  min-height: 160px;
+  padding: 1.25rem !important;
+}
+
+.page-dashboard .stat-card h3 {
+  font-size: 2.4rem;
+}
+
+.page-dashboard .card-body h5 {
+  font-size: 1.35rem;
+}
+
+.page-dashboard .btn-sm {
+  padding: 0.7rem 0.95rem;
+  font-size: 0.9rem;
+}

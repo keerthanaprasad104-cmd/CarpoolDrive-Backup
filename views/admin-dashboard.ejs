@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages/admin-dashboard.css">
+</head>
+<body class="page-admin-dashboard">
+  <%- include("partials/navbar") %>
+  <div class="container-fluid page-shell">
+    <h3 class="section-title px-2">Admin Dashboard</h3>
+    <p class="section-subtitle px-2">Monitor platform users, rides, bookings, and ratings.</p>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4"><div class="card stat-card p-3"><h6>Total Users</h6><h3><%= stats.totalUsers %></h3></div></div>
+      <div class="col-md-4"><div class="card stat-card p-3"><h6>Total Rides</h6><h3><%= stats.totalRides %></h3></div></div>
+      <div class="col-md-4"><div class="card stat-card p-3"><h6>Total Bookings</h6><h3><%= stats.totalBookings %></h3></div></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-6 mb-3">
+        <div class="card p-3">
+          <h5>Users</h5>
+          <% users.forEach((u) => { %>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <span><%= u.name %> (<%= u.email %>)</span>
+              <form action="/admin/delete-user" method="POST">
+                <input type="hidden" name="userId" value="<%= u._id %>">
+                <button class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+      <div class="col-lg-6 mb-3">
+        <div class="card p-3">
+          <h5>Rides</h5>
+          <% rides.forEach((r) => { %>
+            <div class="d-flex justify-content-between border-bottom py-2">
+              <span><%= r.pickup %> to <%= r.destination %> - <%= r.driverId?.name || 'Unknown' %></span>
+              <form action="/admin/delete-ride" method="POST">
+                <input type="hidden" name="rideId" value="<%= r._id %>">
+                <button class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-6 mb-3">
+        <div class="card p-3">
+          <h5>Bookings</h5>
+          <% bookings.forEach((b) => { %>
+            <div class="border-bottom py-2">
+              <span><%= b.passengerId?.name || "Passenger" %> booked <%= b.rideId?.pickup || "-" %> to <%= b.rideId?.destination || "-" %> (<%= b.status %>)</span>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+      <div class="col-lg-6 mb-3">
+        <div class="card p-3">
+          <h5>Ratings</h5>
+          <% ratings.forEach((r) => { %>
+            <div class="border-bottom py-2">
+              <span><%= r.passengerId?.name || "Passenger" %> rated <%= r.driverId?.name || "Driver" %>: <strong><%= r.rating %>/5</strong></span>
+              <% if (r.comment) { %><div class="small text-muted"><%= r.comment %></div><% } %>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

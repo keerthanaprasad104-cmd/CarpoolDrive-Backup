@@ -1,0 +1,20 @@
+.page-offer-ride .section-subtitle {
+  font-size: 1.15rem;
+}
+
+.page-offer-ride label {
+  font-weight: 600;
+  font-size: 0.97rem;
+}
+
+.page-offer-ride .form-control,
+.page-offer-ride .form-select {
+  min-height: 56px;
+  font-size: 1.02rem;
+}
+
+.page-offer-ride .btn {
+  min-width: 220px;
+  min-height: 54px;
+  font-size: 1rem;
+}

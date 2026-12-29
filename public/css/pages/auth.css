@@ -1,0 +1,19 @@
+.page-auth .card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem !important;
+}
+
+.page-auth h3 {
+  font-size: 2.3rem;
+}
+
+.page-auth .form-control {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+
+.page-auth .btn {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
